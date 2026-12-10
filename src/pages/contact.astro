@@ -75,7 +75,23 @@ import Footer from "../components/Footer.astro";
 						</button>
 					</div>
 
-					<p class="form-status hidden text-center text-sm text-ice md:text-left" role="status"></p>
+					<div
+						class="form-status anim-rise hidden rounded-[20px] border border-line bg-white/5 p-4 md:p-5"
+						role="status"
+						aria-live="polite"
+					>
+						<p class="text-sm font-medium text-white md:text-base">Almost there!</p>
+						<p class="mt-2 text-xs font-light leading-[150%] text-ice md:text-sm">
+							Your email app just opened with your message pre-filled — hit send to deliver it.
+						</p>
+						<p class="mt-2 text-xs font-light leading-[150%] text-ice md:text-sm">
+							Nothing opened? Email us directly at&nbsp;<a
+								id="status-mailto"
+								href="#"
+								class="text-blue underline underline-offset-2">hello@bloomconsulting.com</a
+							>
+						</p>
+					</div>
 				</form>
 			</div>
 		</section>

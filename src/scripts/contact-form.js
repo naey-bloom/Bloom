@@ -71,7 +71,11 @@ function initContactForm() {
 
 		form.reset();
 		if (status) {
-			status.textContent = "Your email draft is ready — hit send and we’ll get back to you.";
+			const link = status.querySelector("#status-mailto");
+			if (link) {
+				link.href = `mailto:${CONTACT_EMAIL}`;
+				link.textContent = CONTACT_EMAIL;
+			}
 			status.classList.remove("hidden");
 		}
 	});
