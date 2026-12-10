@@ -1,0 +1,289 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Design tokens — values taken from the Figma inspect output
+--------------------------------------------------------------------------- */
+
+@theme {
+	--font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+	--color-ink: #070707; /* footer / contact background */
+	--color-mist: #f5feff; /* landing page background, badge glyph */
+	--color-blue: #43bffe; /* accent */
+	--color-ice: #cfefff; /* gradient stop */
+	--color-frost: #effaff; /* gradient stop */
+	--color-slate: #516883; /* tagline text */
+	--color-gray: #838383; /* muted text, icon borders */
+	--color-charcoal: #262626; /* button text */
+	--color-line: #2e2e2e; /* mobile footer divider */
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+
+@layer base {
+	html {
+		color-scheme: dark;
+		scroll-behavior: smooth;
+	}
+
+	body {
+		background-color: var(--color-ink);
+		color: #fff;
+		-webkit-font-smoothing: antialiased;
+		text-rendering: optimizeLegibility;
+	}
+
+	::selection {
+		background-color: var(--color-blue);
+		color: var(--color-ink);
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-blue);
+		outline-offset: 3px;
+		border-radius: 4px;
+	}
+}
+
+/* ---------------------------------------------------------------------------
+   Gradient text
+--------------------------------------------------------------------------- */
+
+/* Hero headline gradient (left blue → white → right blue) */
+.text-gradient-hero {
+	background: linear-gradient(
+		89.93deg,
+		#43bffe -1.43%,
+		#cfefff 20.92%,
+		#ffffff 51%,
+		#effaff 73.51%,
+		#43bffe 103.16%
+	);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+	color: transparent;
+}
+
+/* "Let's talk." gradient (light → blue on the right) */
+.text-gradient-talk {
+	background: linear-gradient(87.68deg, #cfefff 3.18%, #ffffff 48.65%, #effaff 74.79%, #43bffe 93.88%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+	color: transparent;
+}
+
+/* ---------------------------------------------------------------------------
+   Hero headline — two stacked layers (sharp + soft) per the Figma design
+--------------------------------------------------------------------------- */
+
+.hero-headline {
+	display: grid;
+	width: 100%;
+	max-width: 1083px;
+	margin-inline: auto;
+	font-size: 7.13vw; /* below the 440px design frame: scale proportionally so text + badge never overflow */
+	font-weight: 500;
+	line-height: 1.113;
+	letter-spacing: -0.05em;
+	text-align: center;
+}
+
+@media (min-width: 440px) {
+	.hero-headline {
+		font-size: clamp(1.96rem, 5.1vw, 6.12rem); /* 31.38px at 440px → 97.92px desktop */
+	}
+}
+
+.hero-headline__layer {
+	grid-area: 1 / 1;
+}
+
+/* Glow layer (bottom) */
+.hero-headline__layer--base {
+	text-shadow: 0 -0.0715em 0.586em rgba(169, 225, 255, 0.3);
+}
+
+/* Soft/blur layer (top) */
+.hero-headline__layer--soft {
+	filter: blur(0.013em);
+}
+
+.hero-headline .l1 {
+	position: relative;
+	display: inline-block;
+}
+
+/* Line 2 is ~6% larger in the design (104px vs 98px @1920), same ~109px line box */
+.hero-headline .l2 {
+	font-size: 1.0612em;
+	line-height: 1.049;
+}
+
+/* ---------------------------------------------------------------------------
+   Hero badge — decorative glass circle with refresh glyph (static, per design)
+--------------------------------------------------------------------------- */
+
+.hero-badge {
+	position: absolute;
+	top: 59%;
+	left: calc(110% - 1.2em);
+	width: 1.2em;
+	aspect-ratio: 1;
+	transform: translateY(calc(-50% + 0.16em));
+	color: #f5feff;
+}
+
+@media (max-width: 767px) {
+	.hero-badge {
+		width: 1.4em;
+		top: 47%;
+		left: calc(110% - 1.4em);
+	}
+}
+
+.hero-badge__svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	-webkit-backdrop-filter: blur(3px);
+	backdrop-filter: blur(3px);
+}
+
+/* ---------------------------------------------------------------------------
+   Contact form — gradient-border fields
+--------------------------------------------------------------------------- */
+
+.field {
+	border-radius: 20px;
+	padding: 1px;
+	background: linear-gradient(86.92deg, #0aabff 11.12%, rgba(255, 255, 255, 0.2) 81.99%);
+	transition:
+		background 0.2s ease,
+		box-shadow 0.2s ease;
+}
+
+.field:focus-within {
+	background: linear-gradient(86.92deg, #0aabff, rgba(255, 255, 255, 0.45) 82%);
+	box-shadow: 0 0 24px rgba(10, 171, 255, 0.15);
+}
+
+.field--error {
+	background: linear-gradient(86.92deg, rgba(255, 107, 107, 0.9), rgba(255, 107, 107, 0.35) 50%, rgba(255, 107, 107, 0.6));
+}
+
+.field-input {
+	display: block;
+	width: 100%;
+	border-radius: 19px;
+	background-color: var(--color-ink);
+	color: #fff;
+	caret-color: var(--color-blue);
+	letter-spacing: -0.05em;
+}
+
+.field-input::placeholder {
+	color: var(--color-gray);
+}
+
+/* "Let's talk." progressive blur — Figma spec: blur 0 @ 6.25% → 1.28px @ 115.05% of height.
+   Sharp text + blurred copy, the copy masked so blur strength ramps down the text. */
+.lets-talk-soft {
+	position: absolute;
+	inset: 0;
+	filter: blur(0.47px);
+	-webkit-mask-image: linear-gradient(to bottom, transparent 6.25%, #000 115%);
+	mask-image: linear-gradient(to bottom, transparent 6.25%, #000 115%);
+}
+
+/* Sharp "Let's talk." — bottom half dissolves to transparent */
+.lets-talk-sharp {
+	-webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+	mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+}
+
+@media (min-width: 768px) {
+	.lets-talk-soft {
+		filter: blur(1.28px);
+	}
+
+	.field {
+		border-radius: 20px;
+	}
+}
+
+@media (max-width: 767px) {
+	.field {
+		border-radius: 12px;
+	}
+
+	.field-input {
+		border-radius: 11px;
+	}
+}
+
+/* ---------------------------------------------------------------------------
+   Social buttons — 37.5px circles, 0.75px gray border
+--------------------------------------------------------------------------- */
+
+.social-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 37.5px;
+	height: 37.5px;
+	border: 0.75px solid #838383;
+	border-radius: 9999px;
+	color: #838383;
+	transition:
+		color 0.2s ease,
+		border-color 0.2s ease;
+}
+
+.social-btn:hover {
+	color: #fff;
+	border-color: #fff;
+}
+
+/* ---------------------------------------------------------------------------
+   Entrance animations — pure CSS, motion-safe only
+--------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+	@keyframes rise-in {
+		from {
+			opacity: 0;
+			transform: translateY(16px);
+			filter: blur(8px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+			filter: blur(0);
+		}
+	}
+
+	.anim-rise {
+		animation: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+	}
+
+	.anim-rise-delayed {
+		animation: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+	}
+
+	.anim-delay-1 {
+		animation-delay: 0.1s;
+	}
+
+	.anim-delay-2 {
+		animation-delay: 0.2s;
+	}
+
+	.anim-delay-3 {
+		animation-delay: 0.3s;
+	}
+}
