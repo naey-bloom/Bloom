@@ -1,0 +1,89 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout
+	title="Contact Us — Bloom Consulting"
+	description="Let's talk. Tell us about your project and we'll get back to you."
+>
+	<main class="flex-1 bg-ink">
+		<Header />
+
+		<section class="px-5 pb-10 pt-10 md:py-[100px]">
+			<div class="mx-auto flex w-full max-w-[880px] flex-col gap-[21px] md:gap-[73px]">
+				<h1
+					class="anim-rise relative mx-auto w-fit text-center text-2xl font-medium leading-[1.21] tracking-[-0.05em] md:text-[40px] md:leading-[0.875]"
+				>
+					<span class="lets-talk-sharp text-gradient-talk block">Let’s talk.</span>
+					<span class="lets-talk-soft text-gradient-talk block" aria-hidden="true">Let’s talk.</span>
+				</h1>
+
+				<form id="contact-form" class="flex w-full flex-col gap-4 md:gap-[30px]" novalidate>
+					<div class="anim-rise anim-delay-1">
+						<div class="field">
+							<label class="sr-only" for="name">Your name</label>
+							<input
+								class="field-input h-[31px] px-3 text-xs md:h-[64px] md:px-5 md:text-xl"
+								id="name"
+								name="name"
+								type="text"
+								placeholder="Your name"
+								autocomplete="name"
+								required
+							/>
+						</div>
+						<p class="error-msg mt-1.5 hidden text-[11px] text-red-400 md:text-xs" data-error-for="name"></p>
+					</div>
+
+					<div class="anim-rise anim-delay-2">
+						<div class="field">
+							<label class="sr-only" for="message">Message</label>
+							<textarea
+								class="field-input h-[48px] px-3 py-2 text-xs md:h-[136px] md:px-5 md:py-5 md:text-xl"
+								id="message"
+								name="message"
+								placeholder="Message"
+								required></textarea>
+						</div>
+						<p class="error-msg mt-1.5 hidden text-[11px] text-red-400 md:text-xs" data-error-for="message"></p>
+					</div>
+
+					<div class="anim-rise anim-delay-3 flex flex-col gap-4 md:flex-row md:items-stretch md:gap-6">
+						<div class="md:flex-1">
+							<div class="field">
+								<label class="sr-only" for="email">Email Address</label>
+								<input
+									class="field-input h-[31px] px-3 text-xs md:h-[64px] md:px-5 md:text-xl"
+									id="email"
+									name="email"
+									type="email"
+									placeholder="Email Address"
+									autocomplete="email"
+									required
+								/>
+							</div>
+							<p class="error-msg mt-1.5 hidden text-[11px] text-red-400 md:text-xs" data-error-for="email"></p>
+						</div>
+
+						<button
+							type="submit"
+							class="h-[39px] mt-1 rounded-full bg-white text-sm font-medium tracking-[-0.05em] text-charcoal transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_30px_rgba(255,255,255,0.25)] md:mt-0 md:h-[66px] md:w-[232px] md:text-xl"
+						>
+							Get in touch
+						</button>
+					</div>
+
+					<p class="form-status hidden text-center text-sm text-ice md:text-left" role="status"></p>
+				</form>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</Layout>
+
+<script>
+	import "../scripts/contact-form.js";
+</script>

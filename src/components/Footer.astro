@@ -1,0 +1,33 @@
+---
+import Logo from "./Logo.astro";
+import SocialLinks from "./SocialLinks.astro";
+---
+
+<footer class="flex flex-col items-start gap-[30px] bg-ink px-5 py-10 md:items-stretch md:gap-10 md:px-10 md:py-[82px]">
+	<div class="flex flex-col items-start gap-[30px] md:flex-row md:items-center md:justify-between">
+		<a href="/" aria-label="Bloom Consulting — home" class="block w-20 text-white md:w-[114px]">
+			<Logo class="h-auto w-full" />
+		</a>
+		<SocialLinks />
+	</div>
+
+	<div class="h-px w-full bg-line md:hidden" aria-hidden="true"></div>
+
+	<div class="flex flex-col items-start gap-2 md:gap-2.5 md:flex-row md:items-center md:justify-between">
+		<p class="text-[11px] tracking-[-0.03em] text-gray md:text-sm">
+			© 2026 Bloom Consulting. All rights reserved.
+		</p>
+		<nav
+			class="flex items-center gap-[7.5px] text-[11px] tracking-[-0.03em] text-gray md:gap-5 md:text-sm md:tracking-[-0.02em]"
+			aria-label="Legal"
+		>
+			<a href="/terms" class="underline transition-colors hover:text-white md:no-underline">
+				Terms of use
+			</a>
+			<span class="h-[13px] w-px bg-[#8f8f8f] md:hidden" aria-hidden="true"></span>
+			<a href="/privacy" class="underline transition-colors hover:text-white md:no-underline">
+				Privacy Policy
+			</a>
+		</nav>
+	</div>
+</footer>

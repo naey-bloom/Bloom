@@ -1,0 +1,54 @@
+---
+import Header from "./Header.astro";
+import LoopBadge from "../assets/icons/icon-loop.svg";
+---
+
+<section class="relative isolate">
+	<div class="hero-bg absolute inset-0 -z-10" aria-hidden="true"></div>
+
+	<div class="flex flex-col items-center gap-[230px] md:gap-[300px]">
+		<Header />
+
+		<h1 class="hero-headline anim-rise px-4">
+			<span class="sr-only">Marketing that scales. Strategies that convert.</span>
+
+			<!-- Sharp layer: line 1 only, per the Figma structure (glow layer covers just the first line) -->
+			<span class="hero-headline__layer hero-headline__layer--base text-gradient-hero" aria-hidden="true">
+				<span class="l1">
+					Marketing that scales.<span class="hero-badge">
+						<LoopBadge class="hero-badge__svg" aria-hidden="true" />
+					</span>
+				</span>
+			</span>
+
+			<!-- Soft layer: blurred copy of BOTH lines — line 2 exists only here (matches Figma blur layer) -->
+			<span class="hero-headline__layer hero-headline__layer--soft text-gradient-hero" aria-hidden="true">
+				<span class="l1">Marketing that scales.</span>
+				<br />
+				<span class="l2">Strategies that convert.</span>
+			</span>
+		</h1>
+
+		<p
+			class="anim-rise-delayed mx-auto px-7 pb-10 pt-10 text-center text-sm font-light leading-[150%] tracking-[-0.01em] text-slate md:px-[100px] md:py-[92px] md:text-lg"
+		>
+			Full-service marketing agency specializing in revenue-driven strategies for high-growth
+			companies.<br class="hidden md:inline" />
+			We don’t just run ads—we build entire marketing ecosystems that drive sustainable growth.
+		</p>
+	</div>
+</section>
+
+<style>
+	.hero-bg {
+		background-image: url("/hero-bg-mobile.webp");
+		background-size: cover;
+		background-position: center;
+	}
+
+	@media (min-width: 768px) {
+		.hero-bg {
+			background-image: url("/hero-bg-desktop.webp");
+		}
+	}
+</style>
