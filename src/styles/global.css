@@ -45,6 +45,13 @@
 		outline-offset: 3px;
 		border-radius: 4px;
 	}
+
+	/* Buttons: web convention is the hand cursor, even though browser
+	   defaults (and Tailwind v4 preflight) use the arrow — see the
+	   CSSWG recommendation for buttons. */
+	button {
+		cursor: pointer;
+	}
 }
 
 /* ---------------------------------------------------------------------------
