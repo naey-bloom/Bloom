@@ -1,17 +1,16 @@
-// Contact form — client-side validation + mailto draft (no backend).
-// If you later want inbox delivery without the visitor's mail client,
-// swap this for Formspree or Resend — the form markup stays the same.
-
-// TODO: replace with Bloom's real contact email address
-const CONTACT_EMAIL = "hello@bloom.io";
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Contact form → POST /api/contact
+// Protection layers: honeypot + time-trap + Cloudflare Turnstile (verified server-side),
+// delivery via Resend. The backend lives in src/pages/api/contact.ts.
 
 function initContactForm() {
 	const form = document.getElementById("contact-form");
 	if (!form) return;
 
-	const status = form.querySelector(".form-status");
+	const successPanel = document.getElementById("form-success");
+	const errorPanel = document.getElementById("form-error");
+	const tsField = document.getElementById("form-ts");
+	const submitButton = form.querySelector("button[type='submit']");
+
 	const fields = {
 		name: form.querySelector("#name"),
 		message: form.querySelector("#message"),
@@ -22,6 +21,8 @@ function initContactForm() {
 		message: form.querySelector("[data-error-for='message']"),
 		email: form.querySelector("[data-error-for='email']"),
 	};
+
+	const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 	function setError(key, message) {
 		const el = errors[key];
@@ -48,31 +49,66 @@ function initContactForm() {
 		return found;
 	}
 
+	function showPanel(panel) {
+		for (const p of [successPanel, errorPanel]) {
+			if (!p) continue;
+			if (p === panel) p.classList.remove("hidden");
+			else p.classList.add("hidden");
+		}
+	}
+
 	// Clear a field's error as soon as the visitor edits it
 	Object.keys(fields).forEach((key) => {
 		fields[key].addEventListener("input", () => setError(key, ""));
 	});
 
-	form.addEventListener("submit", (e) => {
+	form.addEventListener("submit", async (e) => {
 		e.preventDefault();
-		if (status) status.classList.add("hidden");
+		if (successPanel) successPanel.classList.add("hidden");
+		if (errorPanel) errorPanel.classList.add("hidden");
 
 		const found = validate();
 		Object.keys(errors).forEach((key) => setError(key, found[key] || ""));
 		if (Object.keys(found).length > 0) return;
 
-		const name = fields.name.value.trim();
-		const subject = `Bloom website enquiry — ${name}`;
-		const body = `Name: ${name}\nEmail: ${fields.email.value.trim()}\n\n${fields.message.value.trim()}`;
+		const tokenInput = form.querySelector("[name='cf-turnstile-response']");
+		const payload = {
+			name: fields.name.value,
+			email: fields.email.value,
+			message: fields.message.value,
+			_honeypot: form.querySelector("[name='_honeypot']").value,
+			_ts: tsField ? tsField.value : "0",
+			token: tokenInput ? tokenInput.value : "",
+		};
 
-		window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-			subject
-		)}&body=${encodeURIComponent(body)}`;
+		const originalLabel = submitButton ? submitButton.textContent : "";
+		if (submitButton) {
+			submitButton.disabled = true;
+			submitButton.textContent = "Sending…";
+		}
 
-		form.reset();
-		if (status) {
-			status.textContent = "Your email draft is ready — hit send and we’ll get back to you.";
-			status.classList.remove("hidden");
+		try {
+			const res = await fetch("/api/contact", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify(payload),
+			});
+			const data = await res.json().catch(() => ({}));
+
+			if (res.ok && data.ok) {
+				form.reset();
+				if (tsField) tsField.value = String(Date.now()); // fresh time-trap for the next submit
+				showPanel(successPanel);
+			} else {
+				showPanel(errorPanel);
+			}
+		} catch {
+			showPanel(errorPanel);
+		} finally {
+			if (submitButton) {
+				submitButton.disabled = false;
+				submitButton.textContent = originalLabel;
+			}
 		}
 	});
 }

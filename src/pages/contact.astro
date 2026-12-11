@@ -2,6 +2,9 @@
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+
+// Public widget key (server-provided; falls back to Cloudflare's test key for local dev)
+const turnstileSiteKey = import.meta.env.TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
 ---
 
 <Layout
@@ -9,6 +12,8 @@ import Footer from "../components/Footer.astro";
 	description="Let's talk. Tell us about your project and we'll get back to you."
 >
 	<main class="flex-1 bg-ink">
+		<script is:inline async defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>
+
 		<Header />
 
 		<section class="px-5 pb-10 pt-10 md:py-[100px]">
@@ -21,6 +26,16 @@ import Footer from "../components/Footer.astro";
 				</h1>
 
 				<form id="contact-form" class="flex w-full flex-col gap-4 md:gap-[30px]" novalidate>
+					<!-- Anti-spam traps: invisible to humans, filled by naive bots -->
+					<input
+						type="text"
+						name="_honeypot"
+						tabindex="-1"
+						autocomplete="off"
+						class="sr-only"
+						aria-hidden="true"
+					/>
+					<input type="hidden" name="_ts" id="form-ts" value="0" />
 					<div class="anim-rise anim-delay-1">
 						<div class="field">
 							<label class="sr-only" for="name">Your name</label>
@@ -75,7 +90,34 @@ import Footer from "../components/Footer.astro";
 						</button>
 					</div>
 
-					<p class="form-status hidden text-center text-sm text-ice md:text-left" role="status"></p>
+					<div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="dark" data-size="invisible"></div>
+
+					<div
+						id="form-success"
+						class="form-status anim-rise hidden rounded-[20px] border border-line bg-white/5 p-4 md:p-5"
+						role="status"
+						aria-live="polite"
+					>
+						<p class="text-sm font-medium text-white md:text-base">Message sent!</p>
+						<p class="mt-2 text-xs font-light leading-[150%] text-ice md:text-sm">
+							Thanks for reaching out — we’ll get back to you shortly.
+						</p>
+					</div>
+
+					<div
+						id="form-error"
+						class="form-status anim-rise hidden rounded-[20px] border border-red-400/40 bg-red-400/5 p-4 md:p-5"
+						role="alert"
+						aria-live="polite"
+					>
+						<p class="text-sm font-medium text-white md:text-base">Something went wrong.</p>
+						<p class="mt-2 text-xs font-light leading-[150%] text-ice md:text-sm">
+							Please try again, or email us directly at&nbsp;<a
+								href="mailto:hello@bloomconsulting.com"
+								class="text-blue underline underline-offset-2">hello@bloomconsulting.com</a
+							>
+						</p>
+					</div>
 				</form>
 			</div>
 		</section>
