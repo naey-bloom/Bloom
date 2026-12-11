@@ -5,11 +5,14 @@ import "../styles/global.css";
 interface Props {
 	title: string;
 	description?: string;
+	/** Preload the hero background images (landing page only). */
+	heroPreload?: boolean;
 }
 
 const {
 	title,
 	description = "Full-service marketing agency specializing in revenue-driven strategies for high-growth companies. We don't just run ads—<strong>we build entire marketing ecosystems that drive sustainable growth.</strong>",
+	heroPreload = false,
 } = Astro.props;
 ---
 
@@ -24,6 +27,26 @@ const {
 		<link rel="icon" href="/favicon.ico" sizes="32x32" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="theme-color" content="#070707" />
+		{heroPreload && (
+			<>
+				{/* Media queries mirror the breakpoint in Hero.astro (768px) so each
+				    device only downloads the image it will actually render. */}
+				<link
+					rel="preload"
+					as="image"
+					href="/hero-bg-mobile.webp"
+					media="(max-width: 767.98px)"
+					fetchpriority="high"
+				/>
+				<link
+					rel="preload"
+					as="image"
+					href="/hero-bg-desktop.webp"
+					media="(min-width: 768px)"
+					fetchpriority="high"
+				/>
+			</>
+		)}
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />

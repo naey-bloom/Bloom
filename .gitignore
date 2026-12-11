@@ -1,6 +1,9 @@
 # build output
 dist/
 
+# vercel adapter build output
+.vercel/
+
 # generated types
 .astro/
 
